@@ -1,21 +1,21 @@
-# SublimeEncodingUtils (`Sublime Text 3 Package`)
+# SublimeEncodingUtils (Sublime Text 3 package)
 
-A Sublime Text 3 package for converting, hashing, escaping, and repairing selected text directly in the editor.
+A Sublime Text 3 package I built for converting, hashing, escaping, and fixing mangled encodings on selected text right inside the editor.
 
-- Calculate **cipher**: `ROT13`
-- Calculate **hash**: `MD5`, `SHA256`, `SHA512`
-- Calculate **password strength** and character **Shannon entropy**
-- Convert **Unicode** characters to hexadecimal representation and vice versa
-- Convert **Unix timestamps** to datetime strings and vice versa
-- Convert characters to **HTML entities**, **XML entities**, and **Numeric Code References** (`NCR`) and vice versa
-- Encode and decode `Base64`, `Morse`, and `URL Encoding`
-- Escape and unescape **JSON**, **Regular Expression**, and **SQL** strings
-- Fix text opened with the **wrong encoding** (ÄïêéìÞ ÅëëçíéêÜ -> Δοκιμή Ελληνικά)
-- Convert between hexadecimal and decimal
+- ROT13 cipher
+- MD5, SHA256, and SHA512 hashes
+- Password strength estimation and Shannon character entropy
+- Unicode to hexadecimal conversion (and back)
+- Unix timestamp to datetime conversion (and back)
+- HTML entities, XML entities, and Numeric Code References (NCR), both ways
+- Base64, Morse code, and URL encoding/decoding
+- JSON, regex, and SQL escaping/unescaping
+- Repairing text opened with the wrong encoding (ÄïêéìÞ ÅëëçíéêÜ -> Δοκιμή Ελληνικά)
+- Hexadecimal and decimal conversion
 
-## Add repository to Sublime Text
+## Adding the repo to Sublime Text
 
-To add the repository through Package Control, press <kbd>ctrl</kbd>+<kbd>shift</kbd>+<kbd>p</kbd> (Windows/Linux) or <kbd>cmd</kbd>+<kbd>shift</kbd>+<kbd>p</kbd> (macOS). Run `Add Repository` and enter:
+In Package Control, hit <kbd>ctrl</kbd>+<kbd>shift</kbd>+<kbd>p</kbd> (Windows/Linux) or <kbd>cmd</kbd>+<kbd>shift</kbd>+<kbd>p</kbd> (macOS), run `Add Repository`, and paste:
 
 ```text
 https://github.com/CodedK/SublimeEncodingUtils
@@ -23,7 +23,7 @@ https://github.com/CodedK/SublimeEncodingUtils
 
 ## Installation
 
-Using Package Control, press <kbd>ctrl</kbd>+<kbd>shift</kbd>+<kbd>p</kbd>, select `Install Package`, and search for `EncodingUtils`.
+Open the command palette with <kbd>ctrl</kbd>+<kbd>shift</kbd>+<kbd>p</kbd>, pick `Install Package`, and install `EncodingUtils`.
 
 ## Commands
 
@@ -51,7 +51,7 @@ Using Package Control, press <kbd>ctrl</kbd>+<kbd>shift</kbd>+<kbd>p</kbd>, sele
 - `safe_html_entitize`: Convert characters to HTML entities while preserving reserved HTML characters
 - `sha256_encode`: Return the SHA256 hash of the selected string
 - `sha512_encode`: Return the SHA512 hash of the selected string
-- `strength`: Estimate password strength using Shannon entropy for the character set used
+- `strength`: Estimate password strength from Shannon entropy over the character set used
 - `string_encode_paste`: Read from the clipboard and convert to the chosen encoding
 - `unicode_hex`: Convert Unicode characters to hexadecimal representation
 - `unixstamp`: Convert Unix timestamps to datetime strings and vice versa
@@ -62,16 +62,14 @@ Using Package Control, press <kbd>ctrl</kbd>+<kbd>shift</kbd>+<kbd>p</kbd>, sele
 
 ## Fixing garbled text
 
-Use `fix_wrong_encoding` and choose the file's original encoding (for example `iso-8859-7`) to convert garbled text such as **ÄïêéìÞ ÅëëçíéêÜ** back to **Δοκιμή Ελληνικά**:
+Run `fix_wrong_encoding` and pick the file's real encoding (for example `iso-8859-7`) to turn garbled text like `ÄïêéìÞ ÅëëçíéêÜ` back into `Δοκιμή Ελληνικά`:
 
 ![Select encoding menu](https://github.com/CodedK/SublimeEncodingUtils/blob/master/assets/sl_menu.png)
 
-## Usage
+## How to trigger commands
 
-Access commands from:
+- Right-click menu under `EncodingUtils`
+- Top menu under `Edit -> EncodingUtils`
+- Shortcuts defined in `Default (Windows).sublime-keymap` and `Default (OSX).sublime-keymap`
 
-- The right-click menu under `EncodingUtils`
-- The top menu under `Edit -> EncodingUtils`
-- Keyboard shortcuts in `Default (Windows).sublime-keymap` and `Default (OSX).sublime-keymap`
-
-By Panos Kalatzantonakis. Licensed under the [MIT License](LICENSE).
+Written by Panos Kalatzantonakis. MIT License ([LICENSE](LICENSE)).
